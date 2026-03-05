@@ -12,6 +12,11 @@ function homeGet(req, res) {
     res.render("index");
 }
 
+const newUserPost = [
+  
+]
+
 module.exports = {
-    homeGet
+    homeGet,
+    newUserPost
 }
