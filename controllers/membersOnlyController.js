@@ -1,4 +1,6 @@
 const db = require("../db/queries");
+const { validationResult, matchedData } = require("express-validator");
+const validateUser = require("../validators/userValidator");
 
 function asyncHandler(fn) {
   return function (req, res, next) {
