@@ -10,6 +10,6 @@ function homeGet(req, res) {
     res.render("index");
 }
 
-module.exports - {
+module.exports = {
     homeGet
 }
