@@ -4,3 +4,5 @@ const membersOnlyRouter = Router();
 
 // Get
 membersOnlyRouter.get("/", membersOnlyController.homeGet);
+
+module.exports = membersOnlyRouter;
