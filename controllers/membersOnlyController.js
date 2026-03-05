@@ -5,3 +5,11 @@ function asyncHandler(fn) {
     Promise.resolve(fn(req, res, next)).catch(next);
   };
 }
+
+function homeGet(req, res) {
+    res.render("index");
+}
+
+module.exports - {
+    homeGet
+}
