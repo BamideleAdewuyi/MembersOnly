@@ -2,6 +2,7 @@ const { body, validationResult, matchedData } = require("express-validator");
 
 const alphaErr = "must only contain letters and spaces";
 const lengthErr = "cannot be blank";
+const usernameErr = "can only contain letters and numbers";
 
 const validateUser = [
     body("firstName").trim()
@@ -9,6 +10,9 @@ const validateUser = [
             .isLength({ min: 1 }).withMessage(`First name ${lengthErr}`),
     body("lastName").trim()
         .matches(/^[a-zA-Z\s]+$/, 'i').withMessage(`Last name ${alphaErr}`)
+        .isLength({ min: 1 }).withMessage(`Last name ${lengthErr}`),
+    body("username").trim()
+        .matches(/^[a-zA-Z0-9]+$/, 'i').withMessage(`Last name ${usernameErr}`)
         .isLength({ min: 1 }).withMessage(`Last name ${lengthErr}`),
 ];
 
