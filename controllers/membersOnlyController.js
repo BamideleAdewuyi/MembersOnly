@@ -24,7 +24,7 @@ const newUserPost = [
     
     const { firstName, lastName, username, password } = matchedData(req);
     await db.createNewUser({ firstName, lastName, username, password });
-    res.redirect("index");
+    res.redirect("/");
   })
 ]
 
