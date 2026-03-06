@@ -13,7 +13,19 @@ function homeGet(req, res) {
 }
 
 const newUserPost = [
-  
+  validateUser,
+  asyncHandler(async (req, res) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      return res.status(400).render("index", {
+        errors: errors.array()
+      })
+    }
+    
+    const { firstName, lastName, username, password } = matchedData(req);
+    await db.createNewUser({ firstName, lastName, username, password });
+    res.redirect("index");
+  })
 ]
 
 module.exports = {
