@@ -13,6 +13,10 @@ function homeGet(req, res) {
     res.render("index");
 }
 
+function signUpGet(req, res) {
+  res.render("signUp")
+}
+
 const newUserPost = [
   validateUser,
   asyncHandler(async (req, res) => {
@@ -27,11 +31,12 @@ const newUserPost = [
     const hashedPassword = await bcrypt.hash(password, 10);
     
     await db.createNewUser({ firstName, lastName, username, password: hashedPassword });
-    res.redirect("/");
+    res.redirect("/signUp");
   })
 ]
 
 module.exports = {
     homeGet,
-    newUserPost
+    newUserPost,
+    signUpGet
 }

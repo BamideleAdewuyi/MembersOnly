@@ -4,6 +4,7 @@ const membersOnlyRouter = Router();
 
 // Get
 membersOnlyRouter.get("/", membersOnlyController.homeGet);
+membersOnlyRouter.get("/signUp", membersOnlyController.signUpGet);
 
 // Post
 membersOnlyRouter.post("/newUser", membersOnlyController.newUserPost);
