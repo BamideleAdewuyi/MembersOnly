@@ -22,7 +22,7 @@ const newUserPost = [
   asyncHandler(async (req, res) => {
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
-      return res.status(400).render("index", {
+      return res.status(400).render("signUp", {
         errors: errors.array()
       })
     }
