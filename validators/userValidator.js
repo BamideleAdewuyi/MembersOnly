@@ -14,8 +14,8 @@ const validateUser = [
         .matches(/^[a-zA-Z\s]+$/, 'i').withMessage(`Last name ${alphaErr}`)
         .isLength({ min: 1 }).withMessage(`Last name ${lengthErr}`),
     body("username").trim()
-        .matches(/^[a-zA-Z0-9]+$/, 'i').withMessage(`Last name ${usernameErr}`)
-        .isLength({ min: 1 }).withMessage(`Last name ${lengthErr}`),
+        .matches(/^[a-zA-Z0-9]+$/, 'i').withMessage(`Username ${usernameErr}`)
+        .isLength({ min: 1 }).withMessage(`Username ${lengthErr}`),
     body("password").trim()
         .matches(/^(?=.*[a-zA-Z])(?=.*\d)[a-zA-Z\d]{8,}$/, "i").withMessage(`Password ${passwordErr}`),
     body("confirmPassword").trim()
