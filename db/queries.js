@@ -5,7 +5,7 @@ async function createNewUser({ firstName, lastName, username, password }) {
 }
 
 async function findUserByUsername({ username }) {
-    const { rows } = pool.query("SELECT * FROM users WHERE username = $1", [username]);
+    const { rows } = await pool.query("SELECT * FROM users WHERE username = $1", [username]);
     return rows;
 }
 
