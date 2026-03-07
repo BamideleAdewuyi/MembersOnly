@@ -24,7 +24,9 @@ const newUserPost = [
     }
     
     const { firstName, lastName, username, password } = matchedData(req);
-    await db.createNewUser({ firstName, lastName, username, password });
+    const hashedPassword = await bcrypt.hash(password, 10);
+    
+    await db.createNewUser({ firstName, lastName, username, password: hashedPassword });
     res.redirect("/");
   })
 ]
