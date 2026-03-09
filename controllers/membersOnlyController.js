@@ -13,8 +13,12 @@ function homeGet(req, res) {
     res.render("index");
 }
 
+function logInGet(req, res) {
+  res.render("logIn");
+}
+
 function signUpGet(req, res) {
-  res.render("signUp")
+  res.render("signUp");
 }
 
 const newUserPost = [
@@ -38,5 +42,6 @@ const newUserPost = [
 module.exports = {
     homeGet,
     newUserPost,
-    signUpGet
+    signUpGet,
+    logInGet
 }
