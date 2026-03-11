@@ -5,7 +5,7 @@ const db = require("../db/queries");
 passport.use(
     new LocalStrategy(async (username, password, done) => {
         try {
-            const { rows } = await db.findUserByUsername(username);
+            const rows = await db.findUserByUsername(username);
             const user = rows[0];
 
             if (!user) {
