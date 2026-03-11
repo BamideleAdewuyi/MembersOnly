@@ -10,7 +10,9 @@ function asyncHandler(fn) {
 }
 
 function homeGet(req, res) {
-    res.render("index");
+    res.render("index", {
+      user: req.user
+    });
 }
 
 function logInGet(req, res) {
