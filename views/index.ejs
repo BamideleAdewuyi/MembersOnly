@@ -9,6 +9,12 @@
     <div class="container">
         <% if (locals.user) {%>
             <h1>Welcome back <%= user.username %></h1>
+            <% if (user.membership_status) {%> 
+                <h2>You are a standard member</h2>
+            <% } else { %>
+                <h2>You are not a member</h2>
+                <a href="/memberSignUp">Become a member</a>
+            <% } %>
             <a href="/logOut">Log Out</a>
         <% } else { %>
             <a href="/signUp">Sign Up New User</a>
