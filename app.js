@@ -2,6 +2,11 @@ const express = require("express");
 const path = require("node:path");
 const app = express();
 const membersOnlyRouter = require("./routes/membersOnlyRouter");
+const passport = require("passport");
+const session = require("express-session");
+
+app.use(session({ secret: "cats", resave: false, saveUninitialized: false }));
+app.use(passport.session());
 
 app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "ejs");
