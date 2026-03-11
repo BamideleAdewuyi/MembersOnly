@@ -13,7 +13,8 @@ passport.use(
                 return done(null, false, { message: "Username not found" });
             }
 
-            if (user.password != password) {
+            const match = await bcrypt.compare(password, user.password);
+            if (!match) {
                 return done(null, false, { message: "Incorrect password" });
             }
 
@@ -30,7 +31,7 @@ passport.serializeUser((user, done) => {
 
 passport.deserializeUser(async (id, done) => {
     try {
-        const { rows } = await db.findUserById(id);
+        const rows = await db.findUserById(id);
         const user = rows[0];
 
         done(null, user);
