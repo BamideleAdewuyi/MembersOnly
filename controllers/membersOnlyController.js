@@ -32,6 +32,10 @@ function signUpGet(req, res) {
   res.render("signUp");
 }
 
+function memberSignUpGet(req, res) {
+  res.render("memberSignUp");
+}
+
 const newUserPost = [
   validateUser,
   asyncHandler(async (req, res) => {
@@ -55,5 +59,6 @@ module.exports = {
     newUserPost,
     signUpGet,
     logInGet,
-    logOutGet
+    logOutGet,
+    memberSignUpGet
 }
