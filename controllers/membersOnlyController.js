@@ -33,7 +33,9 @@ function signUpGet(req, res) {
 }
 
 function memberSignUpGet(req, res) {
-  res.render("memberSignUp");
+  res.render("memberSignUp", {
+    user: req.user
+  });
 }
 
 const newUserPost = [
