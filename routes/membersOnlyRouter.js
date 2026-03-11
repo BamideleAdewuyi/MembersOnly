@@ -6,6 +6,7 @@ const passport = require("../passport/passport").passport;
 // Get
 membersOnlyRouter.get("/", membersOnlyController.homeGet);
 membersOnlyRouter.get("/signUp", membersOnlyController.signUpGet);
+membersOnlyRouter.get("/memberSignUp", membersOnlyController.memberSignUpGet);
 membersOnlyRouter.get("/logIn", membersOnlyController.logInGet);
 membersOnlyRouter.get("/logOut", membersOnlyController.logOutGet);
 
