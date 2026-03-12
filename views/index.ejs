@@ -11,6 +11,7 @@
             <h1>Welcome back <%= user.username %></h1>
             <% if (user.membership_status) {%> 
                 <h2>You are a standard member</h2>
+                <a href="/newMessage">Create New Message</a>
             <% } else { %>
                 <h2>You are not a member</h2>
                 <a href="/memberSignUp">Join the club</a>
