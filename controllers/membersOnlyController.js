@@ -11,9 +11,11 @@ function asyncHandler(fn) {
   };
 }
 
-function homeGet(req, res) {
+async function homeGet(req, res) {
+  const messages = await db.getAllMessages();
     res.render("index", {
-      user: req.user
+      user: req.user,
+      messages: messages
     });
 }
 
