@@ -3,7 +3,7 @@ const LocalStrategy = require("passport-local").Strategy;
 const db = require("../db/queries");
 const bcrypt = require("bcryptjs");
 
-passport.use(
+passport.use("user-local",
     new LocalStrategy(async (username, password, done) => {
         try {
             const rows = await db.findUserByUsername({ username });
