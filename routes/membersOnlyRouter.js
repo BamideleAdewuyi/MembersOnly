@@ -22,6 +22,7 @@ membersOnlyRouter.post(
     })
 );
 membersOnlyRouter.post("/memberSignUp", membersOnlyController.newMemberPost);
+membersOnlyRouter.post("/adminSignUp", membersOnlyController.newAdminPost);
 membersOnlyRouter.post("/newMessage", membersOnlyController.newMessagePost);
 
 module.exports = membersOnlyRouter;
