@@ -1,8 +1,8 @@
 const db = require("../db/queries");
 const { validationResult, matchedData } = require("express-validator");
 const validateUser = require("../validators/userValidator");
+const validateMember = require("../validators/memberValidator");
 const bcrypt = require("bcryptjs");
-const memberPassword = process.env.MEMBERPASSWORD;
 
 function asyncHandler(fn) {
   return function (req, res, next) {
@@ -57,9 +57,20 @@ const newUserPost = [
   })
 ]
 
-async function newMemberPost(req, res) {
-
-}
+const newMemberPost = [
+  validateMember,
+  asyncHandler(asyncHandler(async (req, res) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      return res.status(400).render("memberSignUp", {
+        errors: errors.array()
+      })
+    }
+    const id = req.user.id;
+    await db.addMember({ id });
+    res.redirect("/")
+  }))
+]
 
 module.exports = {
     homeGet,
