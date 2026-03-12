@@ -12,12 +12,12 @@
             <% if (user.membership_status) {%>
                 <% if (!user.is_admin) {%>
                     <h2>You are a standard member</h2>
+                    <a href="/adminSignUp">Become admin</a>
                 <% } %>
                 <% if (user.is_admin) {%>
                     <h2>You are an admin</h2>
                 <% } %>
                 <a href="/newMessage">Create New Message</a>
-                <a href="/adminSignUp">Become admin</a>
             <% } else { %>
                 <h2>You are not a member</h2>
                 <a href="/memberSignUp">Join the club to post messages</a>
@@ -30,6 +30,9 @@
                             <h4><%= message.message %></h4>
                             <% if (user.membership_status) {%> 
                                 <h5><%= message.username %></h5>
+                            <% } %>
+                            <% if (user.is_admin) {%>
+                                <a href="/deleteMessage/<%= message.id %>">Delete Message</a>
                             <% } %>
                         </div> 
                     <% } %>
