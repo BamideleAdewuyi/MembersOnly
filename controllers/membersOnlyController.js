@@ -3,6 +3,7 @@ const { validationResult, matchedData } = require("express-validator");
 const validateUser = require("../validators/userValidator");
 const validateMember = require("../validators/memberValidator");
 const validateMessage = require("../validators/messageValidator");
+const validateAdmin = require("../validators/adminValidator");
 const bcrypt = require("bcryptjs");
 
 function asyncHandler(fn) {
