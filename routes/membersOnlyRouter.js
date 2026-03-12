@@ -1,7 +1,7 @@
 const { Router } = require("express");
 const membersOnlyController = require("../controllers/membersOnlyController");
 const membersOnlyRouter = Router();
-const userPassport = require("../passport/passport").userPassport;
+const userPassport = require("../passport/userPassport").userPassport;
 
 // Get
 membersOnlyRouter.get("/", membersOnlyController.homeGet);
