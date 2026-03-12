@@ -1,9 +1,9 @@
-const passport = require("passport");
+const userPassport = require("passport");
 const LocalStrategy = require("passport-local").Strategy;
 const db = require("../db/queries");
 const bcrypt = require("bcryptjs");
 
-passport.use(
+userPassport.use(
     new LocalStrategy(async (username, password, done) => {
         try {
             const rows = await db.findUserByUsername({ username });
@@ -25,11 +25,11 @@ passport.use(
     })
 );
 
-passport.serializeUser((user, done) => {
+userPassport.serializeUser((user, done) => {
     done(null, user.id);
 });
 
-passport.deserializeUser(async (id, done) => {
+userPassport.deserializeUser(async (id, done) => {
     try {
         const rows = await db.findUserById(id);
         const user = rows[0];
@@ -41,5 +41,5 @@ passport.deserializeUser(async (id, done) => {
 });
 
 module.exports = {
-    passport
+    userPassport
 }
