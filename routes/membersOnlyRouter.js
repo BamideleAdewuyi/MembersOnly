@@ -9,6 +9,7 @@ membersOnlyRouter.get("/signUp", membersOnlyController.signUpGet);
 membersOnlyRouter.get("/memberSignUp", membersOnlyController.memberSignUpGet);
 membersOnlyRouter.get("/logIn", membersOnlyController.logInGet);
 membersOnlyRouter.get("/logOut", membersOnlyController.logOutGet);
+membersOnlyRouter.get("/newMessage", membersOnlyController.newMessageGet);
 
 // Post
 membersOnlyRouter.post("/newUser", membersOnlyController.newUserPost);
