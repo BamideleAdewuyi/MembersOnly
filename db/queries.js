@@ -9,6 +9,11 @@ async function findUserByUsername({ username }) {
     return rows;
 }
 
+async function getAllMessages() {
+    const { rows } = await pool.query("SELECT * FROM messages");
+    return rows;
+}
+
 async function findUserById(id) {
     const { rows } = await pool.query("SELECT * FROM users WHERE id = $1", [id])
     return rows;
@@ -33,5 +38,6 @@ module.exports = {
     findUserByUsername,
     findUserById,
     addMember,
-    addMessage
+    addMessage,
+    getAllMessages
 }
