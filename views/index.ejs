@@ -22,6 +22,9 @@
                         <div class="message">
                             <h3><%= message.title %></h3>
                             <h4><%= message.message %></h4>
+                            <% if (user.membership_status) {%> 
+                                <h5><%= message.username %></h5>
+                            <% } %>
                         </div> 
                     <% } %>
                 <% } %>
