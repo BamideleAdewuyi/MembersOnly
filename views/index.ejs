@@ -9,8 +9,13 @@
     <div class="container">
         <% if (locals.user) {%>
             <h1>Welcome back <%= user.username %></h1>
-            <% if (user.membership_status) {%> 
-                <h2>You are a standard member</h2>
+            <% if (user.membership_status) {%>
+                <% if (!user.is_admin) {%>
+                    <h2>You are a standard member</h2>
+                <% } %>
+                <% if (user.is_admin) {%>
+                    <h2>You are an admin</h2>
+                <% } %>
                 <a href="/newMessage">Create New Message</a>
                 <a href="/adminSignUp">Become admin</a>
             <% } else { %>
