@@ -2,6 +2,7 @@ const db = require("../db/queries");
 const { validationResult, matchedData } = require("express-validator");
 const validateUser = require("../validators/userValidator");
 const bcrypt = require("bcryptjs");
+const memberPassword = process.env.MEMBERPASSWORD;
 
 function asyncHandler(fn) {
   return function (req, res, next) {
@@ -56,11 +57,16 @@ const newUserPost = [
   })
 ]
 
+async function newMemberPost(req, res) {
+
+}
+
 module.exports = {
     homeGet,
     newUserPost,
     signUpGet,
     logInGet,
     logOutGet,
-    memberSignUpGet
+    memberSignUpGet,
+    newMemberPost
 }
