@@ -23,6 +23,10 @@ async function addMember({ id }) {
     await pool.query("UPDATE users SET membership_status = TRUE WHERE id = $1", [id])
 }
 
+async function addAdmin({ id }) {
+    await pool.query("UPDATE users SET is_admin = TRUE WHERE id = $1", [id]);
+}
+
 async function assignMessageToUser({ userId, messageId }) {
     await pool.query("INSERT INTO users_messages (user_id, message_id) VALUES ($1, $2)", [userId, messageId]);
 }
@@ -38,6 +42,7 @@ module.exports = {
     findUserByUsername,
     findUserById,
     addMember,
+    addAdmin,
     addMessage,
     getAllMessages
 
