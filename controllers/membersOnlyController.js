@@ -2,6 +2,7 @@ const db = require("../db/queries");
 const { validationResult, matchedData } = require("express-validator");
 const validateUser = require("../validators/userValidator");
 const validateMember = require("../validators/memberValidator");
+const validateMessage = require("../validators/messageValidator");
 const bcrypt = require("bcryptjs");
 
 function asyncHandler(fn) {
@@ -65,7 +66,7 @@ const newUserPost = [
 
 const newMemberPost = [
   validateMember,
-  asyncHandler(asyncHandler(async (req, res) => {
+  asyncHandler(async (req, res) => {
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
       return res.status(400).render("memberSignUp", {
@@ -76,7 +77,25 @@ const newMemberPost = [
     const id = req.user.id;
     await db.addMember({ id });
     res.redirect("/")
-  }))
+  })
+]
+
+const newMessagePost = [
+  validateMessage,
+  asyncHandler(async (req, res) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      return res.status(400).render("newMessage", {
+        user: req.user,
+        errors: errors.array()
+      })
+    }
+
+    const { title, message } = matchedData(req);
+    const userId = req.user.id;
+    await db.addMessage({ userId, title, message })
+    res.redirect("/");
+  })
 ]
 
 module.exports = {
@@ -87,5 +106,6 @@ module.exports = {
     logOutGet,
     memberSignUpGet,
     newMemberPost,
-    newMessageGet
+    newMessageGet,
+    newMessagePost
 }
