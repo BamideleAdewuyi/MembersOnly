@@ -39,6 +39,10 @@ function memberSignUpGet(req, res) {
   });
 }
 
+function newMessageGet(req, res) {
+  res.render("newMessage");
+}
+
 const newUserPost = [
   validateUser,
   asyncHandler(async (req, res) => {
@@ -80,5 +84,6 @@ module.exports = {
     logInGet,
     logOutGet,
     memberSignUpGet,
-    newMemberPost
+    newMemberPost,
+    newMessageGet
 }
