@@ -85,7 +85,23 @@ const newMemberPost = [
     }
     const id = req.user.id;
     await db.addMember({ id });
-    res.redirect("/")
+    res.redirect("/");
+  })
+]
+
+const newAdminPost = [
+  validateAdmin,
+  asyncHandler(async (req, res) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      return res.status(400).render("adminSignUp", {
+        user: req.user,
+        errors: errors.array()
+      })
+    }
+    const id = req.user.id;
+    await db.addAdmin({ id });
+    res.redirect("/");
   })
 ]
 
@@ -116,6 +132,7 @@ module.exports = {
     memberSignUpGet,
     adminSignUpGet,
     newMemberPost,
+    newAdminPost,
     newMessageGet,
     newMessagePost
 }
