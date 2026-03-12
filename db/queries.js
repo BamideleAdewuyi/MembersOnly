@@ -37,6 +37,10 @@ async function addMessage({ userId, title, message }) {
     await assignMessageToUser({ userId, messageId });
 }
 
+async function deleteMessage( { id }) {
+    await pool.query("DELETE FROM messages WHERE id = $1", [id]);
+}
+
 module.exports = {
     createNewUser,
     findUserByUsername,
@@ -44,6 +48,6 @@ module.exports = {
     addMember,
     addAdmin,
     addMessage,
+    deleteMessage,
     getAllMessages
-
 }
