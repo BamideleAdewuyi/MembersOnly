@@ -20,6 +20,7 @@ membersOnlyRouter.post(
         failureRedirect: "/"
     })
 );
-membersOnlyRouter.post("/memberSignUp", membersOnlyController.newMemberPost)
+membersOnlyRouter.post("/memberSignUp", membersOnlyController.newMemberPost);
+membersOnlyRouter.post("/newMessage", membersOnlyController.newMessagePost);
 
 module.exports = membersOnlyRouter;
