@@ -42,6 +42,12 @@ function memberSignUpGet(req, res) {
   });
 }
 
+function adminSignUpGet(req, res) {
+  res.render("adminSignUp", {
+    user: req.user
+  })
+}
+
 function newMessageGet(req, res) {
   res.render("newMessage", {
     user: req.user
@@ -107,6 +113,7 @@ module.exports = {
     logInGet,
     logOutGet,
     memberSignUpGet,
+    adminSignUpGet,
     newMemberPost,
     newMessageGet,
     newMessagePost
