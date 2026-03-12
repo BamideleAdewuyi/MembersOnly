@@ -40,7 +40,9 @@ function memberSignUpGet(req, res) {
 }
 
 function newMessageGet(req, res) {
-  res.render("newMessage");
+  res.render("newMessage", {
+    user: req.user
+  });
 }
 
 const newUserPost = [
