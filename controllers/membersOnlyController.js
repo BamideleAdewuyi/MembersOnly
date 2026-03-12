@@ -63,6 +63,7 @@ const newMemberPost = [
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
       return res.status(400).render("memberSignUp", {
+        user: req.user,
         errors: errors.array()
       })
     }
