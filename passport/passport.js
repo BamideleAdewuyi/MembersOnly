@@ -2,7 +2,6 @@ const passport = require("passport");
 const LocalStrategy = require("passport-local").Strategy;
 const db = require("../db/queries");
 const bcrypt = require("bcryptjs");
-const memberPassword = process.env.MEMBERPASSWORD;
 
 passport.use("user-local",
     new LocalStrategy(async (username, password, done) => {
