@@ -14,8 +14,13 @@ async function findUserById(id) {
     return rows;
 }
 
+async function addMember({ id }) {
+    await pool.query("UPDATE users SET membership_status = 1 WHERE id = $1", [id])
+}
+
 module.exports = {
     createNewUser,
     findUserByUsername,
-    findUserById
+    findUserById,
+    addMember
 }
