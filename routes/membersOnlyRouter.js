@@ -1,7 +1,7 @@
 const { Router } = require("express");
 const membersOnlyController = require("../controllers/membersOnlyController");
 const membersOnlyRouter = Router();
-const passport = require("../passport/passport").passport;
+const userPassport = require("../passport/passport").userPassport;
 
 // Get
 membersOnlyRouter.get("/", membersOnlyController.homeGet);
@@ -14,7 +14,7 @@ membersOnlyRouter.get("/logOut", membersOnlyController.logOutGet);
 membersOnlyRouter.post("/newUser", membersOnlyController.newUserPost);
 membersOnlyRouter.post(
     "/logIn",
-    passport.authenticate("local", {
+    userPassport.authenticate("local", {
         successRedirect: "/",
         failureRedirect: "/"
     })
