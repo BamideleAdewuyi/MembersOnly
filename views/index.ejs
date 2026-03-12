@@ -14,8 +14,18 @@
                 <a href="/newMessage">Create New Message</a>
             <% } else { %>
                 <h2>You are not a member</h2>
-                <a href="/memberSignUp">Join the club</a>
+                <a href="/memberSignUp">Join the club to post messages</a>
             <% } %>
+            <div class="messages">
+                <% if (locals.messages.length > 0) { %>
+                    <% for (const message of locals.messages) { %>
+                        <div class="message">
+                            <h3><%= message.title %></h3>
+                            <h4><%= message.message %></h4>
+                        </div> 
+                    <% } %>
+                <% } %>
+            </div>
             <a href="/logOut">Log Out</a>
         <% } else { %>
             <a href="/signUp">Sign Up New User</a>
