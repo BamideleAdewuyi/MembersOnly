@@ -18,9 +18,20 @@ async function addMember({ id }) {
     await pool.query("UPDATE users SET membership_status = TRUE WHERE id = $1", [id])
 }
 
+async function assignMessageToUser({ userId, messageId }) {
+    await pool.query("INSERT INTO users_messages (user_id, message_id) VALUES ($1, $2)", [userId, messageId]);
+}
+
+async function addMessage({ userId, title, message }) {
+    const { rows } = await pool.query("INSERT INTO messages (title, message) VALUES ($1, $2) RETURNING id", [title, message]);
+    const messageId = rows[0].id;
+    await assignMessageToUser({ userId, messageId });
+}
+
 module.exports = {
     createNewUser,
     findUserByUsername,
     findUserById,
-    addMember
+    addMember,
+    addMessage
 }
