@@ -14,7 +14,7 @@ membersOnlyRouter.get("/logOut", membersOnlyController.logOutGet);
 membersOnlyRouter.post("/newUser", membersOnlyController.newUserPost);
 membersOnlyRouter.post(
     "/logIn",
-    passport.authenticate("local", {
+    passport.authenticate("user-local", {
         successRedirect: "/",
         failureRedirect: "/"
     })
