@@ -24,5 +24,6 @@ membersOnlyRouter.post(
 membersOnlyRouter.post("/memberSignUp", membersOnlyController.newMemberPost);
 membersOnlyRouter.post("/adminSignUp", membersOnlyController.newAdminPost);
 membersOnlyRouter.post("/newMessage", membersOnlyController.newMessagePost);
+membersOnlyRouter.post("/deleteMessage/:id", membersOnlyController.deleteMessagePost);
 
 module.exports = membersOnlyRouter;
