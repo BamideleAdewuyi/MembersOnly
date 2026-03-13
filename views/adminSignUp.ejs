@@ -9,6 +9,7 @@
     <div class="container">
         <% if (locals.user && user.membership_status) {%>
             <h1>Welcome, <%= user.username %></h1>
+            <%- include("partials/errors.ejs") %>
             <form action="/adminSignUp" method="POST">
                 <label for="password">Password</label>
                 <input type="password" name="password" id="password">
