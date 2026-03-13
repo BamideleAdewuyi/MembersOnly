@@ -123,6 +123,12 @@ const newMessagePost = [
   })
 ]
 
+const deleteMessagePost = asyncHandler(async (req, res) => {
+  const id = req.params.id;
+  await db.deleteMessage({ id });
+  res.redirect("/");
+})
+
 module.exports = {
     homeGet,
     newUserPost,
@@ -134,5 +140,6 @@ module.exports = {
     newMemberPost,
     newAdminPost,
     newMessageGet,
-    newMessagePost
+    newMessagePost,
+    deleteMessagePost
 }
