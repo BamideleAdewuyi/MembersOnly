@@ -69,7 +69,7 @@ const newUserPost = [
     const hashedPassword = await bcrypt.hash(password, 10);
     
     await db.createNewUser({ firstName, lastName, username, password: hashedPassword });
-    res.redirect("/signUp");
+    res.redirect("/logIn");
   })
 ]
 
