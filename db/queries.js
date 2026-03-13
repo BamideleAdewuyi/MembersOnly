@@ -10,7 +10,7 @@ async function findUserByUsername({ username }) {
 }
 
 async function getAllMessages() {
-    const { rows } = await pool.query("SELECT users.username, messages.title, messages.message, messages.timestamp FROM users JOIN users_messages ON users.id = users_messages.user_id JOIN messages ON messages.id = users_messages.message_id;");
+    const { rows } = await pool.query("SELECT messages.id, users.username, messages.title, messages.message, messages.timestamp FROM users JOIN users_messages ON users.id = users_messages.user_id JOIN messages ON messages.id = users_messages.message_id;");
     return rows;
 }
 
