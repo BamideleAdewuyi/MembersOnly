@@ -125,8 +125,12 @@ const newMessagePost = [
 
 const deleteMessagePost = asyncHandler(async (req, res) => {
   const id = req.params.id;
-  await db.deleteMessage({ id });
-  res.redirect("/");
+  if (req.user.is_admin) {
+    await db.deleteMessage({ id });
+    res.redirect("/");
+  } else {
+    res.status(403).redirect("/");
+  }
 })
 
 module.exports = {
