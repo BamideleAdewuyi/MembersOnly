@@ -1,4 +1,19 @@
 * {
     margin: 0;
     padding: 0;
+    background-color: rgb(18, 31, 119);
+    color: antiquewhite;
+    font-family: futura;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    justify-self: center;
+}
+
+.homePage {
+    width: 10rem;
+    height: 10rem;
+    justify-content: space-evenly;
 }
